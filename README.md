@@ -6,13 +6,15 @@ Dataset: Smithsonian Volcano eruptions (7,630 confirmed, VEI 0–7) + Breast Can
 
 We set out to find out when extra thinking time is worth it — and when it isn't. `thinking_mode=True` in TabPFN-4 spends more compute on the fitting stage. When does that pay off?
 
-We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% positive rate): train sizes 100 / 300 / 1000 / 3000 / 6104, with 3 random seeds each and a fixed 20% holdout. Three models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost. Then spot-checked on Breast Cancer (n=455 train) and Pima Diabetes (n=614 train).
+We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% positive rate): train sizes 20 / 50 / 100 / 300 / 1000 / 3000 / 6104, with 3 random seeds each and a fixed 20% holdout. Three models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost. Then spot-checked on Breast Cancer (n=455 train) and Pima Diabetes (n=614 train).
 
 ## Finding
 
-No consistent benefit from `thinking_mode=True` on tabular data. All differences are within noise (|ΔAuC| < 0.003) across all training sizes tested (n = 100–6,104).
+**TabPFN requires at least ~100 training rows.** At n=20 and n=50, TabPFN (standard and thinking) fails entirely — not enough samples for in-context learning. XGBoost runs fine at those sizes.
 
-Thinking costs ~6–90x more API time (measured across n=300–6,104; smaller datasets may also incur hourly rate-limit waits). If your dataset is small and high-stakes, the extra compute may be worth trying — but our data shows no measurable gain.
+Within the range where TabPFN operates (n=100–6,104): no consistent benefit from `thinking_mode=True`. All differences are within noise (|ΔAuC| < 0.003).
+
+The regime where thinking might pay off (very small n, high uncertainty) is exactly the regime where TabPFN itself can't run. Thinking costs ~6–90× more API time (measured across n=300–6,104). Our data shows no measurable gain across the full viable range.
 
 ## How to run
 
