@@ -2,11 +2,11 @@
 
 Dataset: Smithsonian Volcano eruptions (7,630 confirmed, VEI 0–7) + Breast Cancer + Pima Diabetes
 
-## What we tested
+## Setup
 
-We set out to find out when extra thinking time is worth it — and when it isn't. `thinking_mode=True` in TabPFN-4 spends more compute on the fitting stage. When does that pay off?
+`thinking_mode=True` in TabPFN-4 allocates more compute at the fitting stage. This ablation studies at what training size, if any, the extra cost yields measurable accuracy gains.
 
-We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% positive rate): train sizes 20 / 50 / 100 / 300 / 1000 / 3000 / 6104, with 3 random seeds each and a fixed 20% holdout. Three models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost. Then spot-checked on Breast Cancer (n=455 train) and Pima Diabetes (n=614 train).
+An ablation was run on volcanic eruption intensity (binary: VEI >= 3, 24.5% positive rate): train sizes 20 / 50 / 100 / 300 / 1000 / 3000 / 6104, with 3 random seeds each and a fixed 20% holdout. Three models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost. Spot checks were run on Breast Cancer (n=455 train) and Pima Diabetes (n=614 train).
 
 ## Finding
 
@@ -14,9 +14,9 @@ We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% p
 
 Within the range where TabPFN operates (n=100–6,104): no consistent benefit from `thinking_mode=True`. At n≥300, all seed-level differences are within noise (|ΔAuC| < 0.003). At n=100, variance is higher (up to |ΔAuC| = 0.007 for one seed) but there is no consistent direction — thinking is sometimes better, sometimes worse.
 
-**Where did Thinking pay off? Nowhere we could measure.** The regime where thinking might help most (very small n, high uncertainty) is exactly where TabPFN itself cannot run. We found no configuration in which thinking_mode=True produced a measurable gain; whether it helps at n<100 remains an open question because TabPFN fails there first.
+**Where did Thinking pay off? Nowhere measurable.** The regime where thinking might help most (very small n, high uncertainty) is exactly where TabPFN itself cannot run. No configuration produced a measurable gain from thinking; whether it helps at n<100 remains an open question because TabPFN fails there first.
 
-Thinking costs ~6–90× more API time (measured across n=300–6,104). Our data shows no measurable gain across the full viable range.
+Thinking costs ~6–90× more API time (measured across n=300–6,104). Results show no measurable gain across the full viable range.
 
 ## How to run
 
