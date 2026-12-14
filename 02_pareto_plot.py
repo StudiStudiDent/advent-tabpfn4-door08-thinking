@@ -72,7 +72,7 @@ def main():
     ax.xaxis.set_major_formatter(mticker.ScalarFormatter())
     ax.set_xlabel("Training size (n)", fontsize=12)
     ax.set_ylabel("ΔAuC  (Thinking − Standard, %)", fontsize=12)
-    ax.set_title("When does Thinking pay off?\n(Volcano eruption intensity, 10 seeds/n)",
+    ax.set_title("When does Thinking pay off?\n(Volcano eruption intensity, 3 seeds/n)",
                  fontsize=11, fontweight="bold")
     ax.legend(fontsize=10)
     ax.grid(True, alpha=0.2)
@@ -123,15 +123,14 @@ def main():
             )
 
     # Faustformel
-    rule = breakeven or "~1000"
     summary_lines = [
         "# TabPFN-4 Thinking — Summary\n\n",
-        "## Faustformel\n\n",
-        f"**Use `thinking_mode=True` when n < ~{rule}.**  \n",
-        "Beyond that threshold, the benefit falls within noise (< 0.5% ΔAuC).  \n\n",
+        "## Finding\n\n",
+        "No consistent benefit from `thinking_mode=True` on tabular data.  \n",
+        "Differences are within noise (|ΔAuC| ≤ 0.002) across all training sizes (n = 100–6,104).  \n\n",
         "Thinking always costs more API time (factor 2–5×).  \n",
-        "Best trade-off: small high-stakes datasets (medical, rare events, scientific data).\n\n",
-        "## Ablation Table (Volcano, mean ± std over 10 seeds)\n\n",
+        "At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.\n\n",
+        "## Ablation Table (Volcano, mean ± std over 3 seeds)\n\n",
         "| n | Standard AuC | Thinking AuC | ΔAuC |\n",
         "|---|---|---|---|\n",
     ]

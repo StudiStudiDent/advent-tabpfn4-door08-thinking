@@ -1,14 +1,14 @@
 # TabPFN-4 Thinking — Summary
 
-## Faustformel
+## Finding
 
-**Use `thinking_mode=True` when n < ~~1000.**  
-Beyond that threshold, the benefit falls within noise (< 0.5% ΔAuC).  
+No consistent benefit from `thinking_mode=True` on tabular data.  
+Differences are within noise (|ΔAuC| ≤ 0.002) across all training sizes (n = 100–6,104).  
 
 Thinking always costs more API time (factor 2–5×).  
-Best trade-off: small high-stakes datasets (medical, rare events, scientific data).
+At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.
 
-## Ablation Table (Volcano, mean ± std over 10 seeds)
+## Ablation Table (Volcano, mean ± std over 3 seeds)
 
 | n | Standard AuC | Thinking AuC | ΔAuC |
 |---|---|---|---|
