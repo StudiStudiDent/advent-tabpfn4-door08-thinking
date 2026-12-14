@@ -10,7 +10,7 @@ We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% p
 
 ## Finding
 
-No consistent benefit from `thinking_mode=True` on tabular data. All differences are within noise (|ΔAuC| ≤ 0.002) across all training sizes tested (n = 100–6,104).
+No consistent benefit from `thinking_mode=True` on tabular data. All differences are within noise (|ΔAuC| < 0.003) across all training sizes tested (n = 100–6,104).
 
 Thinking costs 2–5x more API time. If your dataset is small and high-stakes, the extra compute may be worth trying — but our data shows no measurable gain.
 

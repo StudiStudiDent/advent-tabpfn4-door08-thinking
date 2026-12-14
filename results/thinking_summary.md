@@ -3,7 +3,7 @@
 ## Finding
 
 No consistent benefit from `thinking_mode=True` on tabular data.  
-Differences are within noise (|ΔAuC| ≤ 0.002) across all training sizes (n = 100–6,104).  
+Differences are within noise (|ΔAuC| < 0.003) across all training sizes (n = 100–6,104).  
 
 Thinking always costs more API time (factor 2–5×).  
 At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.

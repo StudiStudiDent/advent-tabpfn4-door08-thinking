@@ -127,7 +127,7 @@ def main():
         "# TabPFN-4 Thinking — Summary\n\n",
         "## Finding\n\n",
         "No consistent benefit from `thinking_mode=True` on tabular data.  \n",
-        "Differences are within noise (|ΔAuC| ≤ 0.002) across all training sizes (n = 100–6,104).  \n\n",
+        "Differences are within noise (|ΔAuC| < 0.003) across all training sizes (n = 100–6,104).  \n\n",
         "Thinking always costs more API time (factor 2–5×).  \n",
         "At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.\n\n",
         "## Ablation Table (Volcano, mean ± std over 3 seeds)\n\n",
