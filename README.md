@@ -10,9 +10,9 @@ We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% p
 
 ## Finding
 
-**TabPFN requires at least ~100 training rows.** At n=20 and n=50, TabPFN (standard and thinking) fails entirely — not enough samples for in-context learning. XGBoost runs fine at those sizes.
+**TabPFN requires sufficient positive-class examples to run.** At n=20 (≈5 positives) and n=50 (≈12 positives), TabPFN (standard and thinking) fails entirely — XGBoost still runs fine at those sizes. This failure is likely class-count-driven (24.5% positive rate on this dataset) rather than a universal row-count floor.
 
-Within the range where TabPFN operates (n=100–6,104): no consistent benefit from `thinking_mode=True`. All differences are within noise (|ΔAuC| < 0.003).
+Within the range where TabPFN operates (n=100–6,104): no consistent benefit from `thinking_mode=True`. At n≥300, all seed-level differences are within noise (|ΔAuC| < 0.003). At n=100, variance is higher (up to |ΔAuC| = 0.007 for one seed) but there is no consistent direction — thinking is sometimes better, sometimes worse.
 
 **Where did Thinking pay off? Nowhere we could measure.** The regime where thinking might help most (very small n, high uncertainty) is exactly where TabPFN itself cannot run. We found no configuration in which thinking_mode=True produced a measurable gain; whether it helps at n<100 remains an open question because TabPFN fails there first.
 
