@@ -103,7 +103,7 @@ def eval_one(X_tr, y_tr, X_test, y_test, mode: str, seed: int) -> tuple[float, f
         proba = clf.predict_proba(X_test)[:, 1]
         return roc_auc_score(y_test, proba), time.time() - t0
 
-    for attempt in range(20):
+    for attempt in range(5):
         try:
             clf = TabPFNClassifier(
                 model_path="v4_default",
@@ -116,14 +116,20 @@ def eval_one(X_tr, y_tr, X_test, y_test, mode: str, seed: int) -> tuple[float, f
         except Exception as e:
             msg = str(e)
             if "429" in msg or "Rate limit" in msg or "usage limit" in msg.lower():
-                wait = _retry_wait(msg)
-                print(f"    [429] {mode} seed={seed} attempt {attempt+1}: "
-                      f"waiting {wait}s ({wait/60:.1f} min) …", flush=True)
+                # On first 429: wait a full hour for the hourly window to reset
+                if attempt == 0:
+                    wait = 3660
+                    print(f"    [429] {mode} seed={seed}: hourly limit hit, "
+                          f"waiting {wait//60} min for window reset …", flush=True)
+                else:
+                    wait = _retry_wait(msg)
+                    print(f"    [429] {mode} seed={seed} attempt {attempt+1}: "
+                          f"waiting {wait}s ({wait/60:.1f} min) …", flush=True)
                 time.sleep(wait + 2)
             else:
                 raise
 
-    raise RuntimeError(f"Gave up after 20 retries on {mode} seed={seed}")
+    raise RuntimeError(f"Gave up after 5 retries on {mode} seed={seed}")
 
 
 # ── Ablation (Volcano: variable n) ───────────────────────────────────────────

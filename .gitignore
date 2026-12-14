@@ -8,5 +8,4 @@ autofit-live-*.html
 __pycache__/
 *.pyc
 .DS_Store
-results/
 PLAN.md
