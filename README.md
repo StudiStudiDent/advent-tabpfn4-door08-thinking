@@ -12,7 +12,7 @@ We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% p
 
 No consistent benefit from `thinking_mode=True` on tabular data. All differences are within noise (|ΔAuC| < 0.003) across all training sizes tested (n = 100–6,104).
 
-Thinking costs 6–90x more API time (measured across n=300–6,104; smaller datasets may also incur hourly rate-limit waits). If your dataset is small and high-stakes, the extra compute may be worth trying — but our data shows no measurable gain.
+Thinking costs ~6–90x more API time (measured across n=300–6,104; smaller datasets may also incur hourly rate-limit waits). If your dataset is small and high-stakes, the extra compute may be worth trying — but our data shows no measurable gain.
 
 ## How to run
 

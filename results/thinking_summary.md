@@ -5,7 +5,7 @@
 No consistent benefit from `thinking_mode=True` on tabular data.  
 Differences are within noise (|ΔAuC| < 0.003) across all training sizes (n = 100–6,104).  
 
-Thinking always costs more API time (factor 6–90× measured at n=300–6,104).  
+Thinking always costs more API time (factor ~6–90× measured at n=300–6,104).  
 At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.
 
 ## Ablation Table (Volcano, mean ± std over 3 seeds)
