@@ -1,0 +1,49 @@
+
+============================================================
+SIZE ABLATION  |  Dataset: volcano_vei_gte3  |  total n=7630  |  pos=24.5%
+
+  n=100
+    [429] thinking seed=0: hourly limit hit, waiting 61 min for window reset …
+    standard              AUC=0.7382 ± 0.0084
+    thinking              AUC=0.7360 ± 0.0115
+    xgboost               AUC=0.7012 ± 0.0267
+
+  n=300
+    standard              AUC=0.7873 ± 0.0109
+    thinking              AUC=0.7868 ± 0.0117
+    xgboost               AUC=0.7432 ± 0.0151
+
+  n=1000
+    standard              AUC=0.8388 ± 0.0069
+    thinking              AUC=0.8400 ± 0.0066
+    xgboost               AUC=0.7962 ± 0.0019
+
+  n=3000
+    standard              AUC=0.8749 ± 0.0034
+    thinking              AUC=0.8746 ± 0.0029
+    xgboost               AUC=0.8261 ± 0.0050
+
+  n=6104
+    standard              AUC=0.8883 ± 0.0001
+    thinking              AUC=0.8891 ± 0.0001
+    xgboost               AUC=0.8454 ± 0.0000
+
+  Saved: results/ablation_volcano_vei_gte3.csv
+
+============================================================
+SPOT CHECK  |  Dataset: breast_cancer  |  n=569  |  pos=62.7%
+  standard              AUC=0.9983  t=0.9s
+  thinking              AUC=0.9974  t=13.3s
+  xgboost               AUC=0.9934  t=0.1s
+
+============================================================
+SPOT CHECK  |  Dataset: pima_diabetes  |  n=768  |  pos=34.9%
+  standard              AUC=0.8241  t=1.0s
+  thinking              AUC=0.8256  t=26.4s
+  xgboost               AUC=0.8017  t=0.3s
+
+All done. Saved:
+  results/ablation_volcano_vei_gte3.csv
+  results/spotcheck_results.csv
+
+Next: python 02_pareto_plot.py
