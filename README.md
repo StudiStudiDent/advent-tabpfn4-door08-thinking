@@ -14,14 +14,17 @@ We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% p
 
 Within the range where TabPFN operates (n=100–6,104): no consistent benefit from `thinking_mode=True`. All differences are within noise (|ΔAuC| < 0.003).
 
-The regime where thinking might pay off (very small n, high uncertainty) is exactly the regime where TabPFN itself can't run. Thinking costs ~6–90× more API time (measured across n=300–6,104). Our data shows no measurable gain across the full viable range.
+**Where did Thinking pay off? Nowhere we could measure.** The regime where thinking might help most (very small n, high uncertainty) is exactly where TabPFN itself cannot run. We found no configuration in which thinking_mode=True produced a measurable gain; whether it helps at n<100 remains an open question because TabPFN fails there first.
+
+Thinking costs ~6–90× more API time (measured across n=300–6,104). Our data shows no measurable gain across the full viable range.
 
 ## How to run
 
 ```bash
 pip install "tabpfn-client>=0.11.2" xgboost scikit-learn pandas matplotlib
 python 01_download.py                # downloads data/ from public sources
-python 01_thinking_experiments.py    # ablation + spot checks → results/*.csv
+python 01_thinking_experiments.py    # main ablation (n=100–6,104) + spot checks → results/*.csv
+python 01b_extend_small_n.py         # extends to n=20/50 (TabPFN fails there) → appends to results/*.csv
 python 02_pareto_plot.py             # generates results/thinking_benefit_plot.png
 ```
 
