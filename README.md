@@ -4,7 +4,7 @@ Dataset: Smithsonian Volcano eruptions (7,630 confirmed, VEI 0–7) + Breast Can
 
 ## What we tested
 
-`thinking_mode=True` in TabPFN-4 spends more compute on the fitting stage. When does that pay off?
+We set out to find out when extra thinking time is worth it — and when it isn't. `thinking_mode=True` in TabPFN-4 spends more compute on the fitting stage. When does that pay off?
 
 We ran a size ablation on volcanic eruption intensity (binary: VEI >= 3, 24.5% positive rate): train sizes 100 / 300 / 1000 / 3000 / 6104, with 3 random seeds each and a fixed 20% holdout. Three models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost. Then spot-checked on Breast Cancer (n=455 train) and Pima Diabetes (n=614 train).
 
