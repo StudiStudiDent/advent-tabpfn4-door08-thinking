@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 .DS_Store
 PLAN.md
+run_after_reset.sh
+api_keys.local
