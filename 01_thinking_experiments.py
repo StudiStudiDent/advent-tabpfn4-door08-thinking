@@ -105,6 +105,7 @@ def eval_one(X_tr, y_tr, X_test, y_test, mode: str, seed: int) -> tuple[float, f
 
     for attempt in range(5):
         try:
+            t0 = time.time()   # time only the successful attempt, never a 429 wait
             clf = TabPFNClassifier(
                 model_path="v4_default",
                 thinking_mode=(mode == "thinking"),

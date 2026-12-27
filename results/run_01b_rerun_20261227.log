@@ -1,0 +1,59 @@
+
+============================================================
+SMALL-N ABLATION  |  volcano_vei_gte3  |  total n=7630  |  pos=24.5%
+  Complete sizes (TabPFN scored): [100, 300, 1000, 3000, 6104]
+
+  n=5
+    standard     seed=0  AUC=0.5803  t=2.9s
+    thinking seed=0 FAILED: Fit 01a2b723-e926-78a0-bc12-b93bfda20f74 failed: Thinking mode failed to fit a model. Retry the fit later.
+    xgboost      seed=0  AUC=0.5000  t=0.1s
+    standard     seed=1  AUC=0.3858  t=1.4s
+    thinking seed=1 FAILED: Fit 01a2b724-499b-7150-a7da-58e360b466a1 failed: Thinking mode failed to fit a model. Retry the fit later.
+    xgboost      seed=1  AUC=0.5000  t=0.0s
+    standard     seed=2  AUC=0.3855  t=2.4s
+    thinking seed=2 FAILED: Fit 01a2b724-ada3-7e73-9e94-3d6ce57ef7bc failed: Thinking mode failed to fit a model. Retry the fit later.
+    xgboost      seed=2  AUC=0.5000  t=0.0s
+
+  n=10
+    standard     seed=0  AUC=0.4400  t=1.4s
+    thinking seed=0 FAILED: Fit 01a2b725-0fec-7aa0-a805-79c775ffa149 failed: Thinking mode failed to fit a model. Retry the fit later.
+    xgboost      seed=0  AUC=0.5000  t=0.0s
+    standard     seed=1  AUC=0.3869  t=1.4s
+    thinking seed=1 FAILED: Fit 01a2b725-701a-76e3-8d52-8a92ee152653 failed: Thinking mode failed to fit a model. Retry the fit later.
+    xgboost      seed=1  AUC=0.5000  t=0.0s
+    standard     seed=2  AUC=0.5024  t=2.5s
+    thinking seed=2 FAILED: Fit 01a2b725-d8a3-7f20-8833-75f9dad7e90a failed: Thinking mode failed to fit a model. Retry the fit later.
+    xgboost      seed=2  AUC=0.5000  t=0.0s
+
+  n=20
+    standard     seed=0  AUC=0.6713  t=2.2s
+    thinking     seed=0  AUC=0.6625  t=13.1s
+    xgboost      seed=0  AUC=0.5934  t=0.0s
+    standard     seed=1  AUC=0.7170  t=1.3s
+    thinking     seed=1  AUC=0.7287  t=16.2s
+    xgboost      seed=1  AUC=0.5488  t=0.0s
+    standard     seed=2  AUC=0.6913  t=2.3s
+    thinking     seed=2  AUC=0.6863  t=16.2s
+    xgboost      seed=2  AUC=0.6091  t=0.0s
+
+  n=50
+    standard     seed=0  AUC=0.6852  t=2.5s
+    thinking     seed=0  AUC=0.6954  t=16.0s
+    xgboost      seed=0  AUC=0.6615  t=0.0s
+    standard     seed=1  AUC=0.7078  t=2.2s
+    thinking     seed=1  AUC=0.7114  t=13.0s
+    xgboost      seed=1  AUC=0.6733  t=0.0s
+    standard     seed=2  AUC=0.7176  t=2.2s
+    thinking     seed=2  AUC=0.7178  t=16.0s
+    xgboost      seed=2  AUC=0.6699  t=0.0s
+
+  Appended 36 rows → ablation_volcano_vei_gte3.csv
+
+============================================================
+SPOT CHECK  |  ionosphere  |  n=351  |  pos=64.1%
+  standard      AUC=0.9722  t=2.3s
+  thinking      AUC=0.9765  t=15.3s
+  xgboost       AUC=0.9678  t=0.1s
+  Saved → spotcheck_results.csv
+
+Done. Next: python 02_pareto_plot.py
