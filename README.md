@@ -4,7 +4,7 @@ Dataset: Smithsonian Volcano eruptions (7,630 confirmed, VEI 0–7) + spot check
 
 ## Setup
 
-`thinking_mode=True` in TabPFN-4 allocates more compute at the fitting stage. This ablation studies at what training size, if any, the extra cost yields measurable accuracy gains.
+`thinking_mode=True` in TabPFN-4 allocates more compute at the fitting stage. All thinking runs here set only `thinking_mode=True`, so they use the default effort, which the TabPFN docs describe as `medium`; other effort levels (e.g. `micro`) were not tested. This ablation studies at what training size, if any, the extra cost yields measurable accuracy gains.
 
 An ablation was run on volcanic eruption intensity (binary: VEI >= 3, 24.5% positive rate): train sizes 5 / 10 / 20 / 50 / 100 / 300 / 1000 / 3000 / 6104, with 3 random seeds each and a fixed 20% holdout. Three models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost. Spot checks were run on Breast Cancer (n=455 train), Pima Diabetes (n=614 train) and Ionosphere, one run each.
 
