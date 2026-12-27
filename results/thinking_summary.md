@@ -2,13 +2,13 @@
 
 ## Finding
 
-No consistent benefit from `thinking_mode=True` on tabular data.  
+No consistent benefit from `thinking_mode=True` on this volcano dataset (3 seeds) and three single-run spot-check datasets.  
 Differences are within noise (|ΔAuC| < 0.003) for n >= 300; n = 20/50 equal to standard; thinking fails server-side at n <= 10.  
 
 Thinking costs about 6–55× more API time (re-measured without rate-limit waits, n=100–6,104; see results/timing_remeasure.csv).  
 At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.
 
-## Ablation Table (Volcano, mean ± std over 3 seeds)
+## Ablation Table (Volcano, mean over 3 seeds)
 
 | n | Standard AuC | Thinking AuC | ΔAuC |
 |---|---|---|---|

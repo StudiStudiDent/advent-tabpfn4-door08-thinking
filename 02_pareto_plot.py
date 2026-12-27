@@ -61,7 +61,7 @@ def main():
     ax.axhline(0, color="gray", linestyle="--", linewidth=0.9)
 
     # Faustformel annotation
-    breakeven = benefit[benefit["mean"] > 0.005]["n"].max() if (benefit["mean"] > 0.005).any() else None
+    breakeven = None   # no break-even marker: no size shows a reliable thinking benefit
     if breakeven:
         ax.axvline(breakeven, color="orange", linestyle=":", linewidth=1.5)
         ax.text(breakeven * 1.05, ax.get_ylim()[1] * 0.85,
@@ -126,11 +126,11 @@ def main():
     summary_lines = [
         "# TabPFN-4 Thinking — Summary\n\n",
         "## Finding\n\n",
-        "No consistent benefit from `thinking_mode=True` on tabular data.  \n",
+        "No consistent benefit from `thinking_mode=True` on this volcano dataset (3 seeds) and three single-run spot-check datasets.  \n",
         "Differences are within noise (|ΔAuC| < 0.003) for n >= 300; n = 20/50 equal to standard; thinking fails server-side at n <= 10.  \n\n",
         "Thinking costs about 6–55× more API time (re-measured without rate-limit waits, n=100–6,104; see results/timing_remeasure.csv).  \n",
         "At small high-stakes datasets the extra compute may be worth trying — but our data shows no measurable gain.\n\n",
-        "## Ablation Table (Volcano, mean ± std over 3 seeds)\n\n",
+        "## Ablation Table (Volcano, mean over 3 seeds)\n\n",
         "| n | Standard AuC | Thinking AuC | ΔAuC |\n",
         "|---|---|---|---|\n",
     ]

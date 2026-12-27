@@ -6,16 +6,17 @@ DESIGN (critical review applied):
   - 3 seeds per training size → fits within hourly Thinking rate limit (30/h)
   - Training sizes: 100 / 300 / 1000 / 3000 / full (ablation on Volcano)
   - Models: TabPFN-4 Standard, TabPFN-4 Thinking, XGBoost (reference)
-  - Spot checks: Breast Cancer + Pima at their natural sizes
+  - Spot checks: Breast Cancer + Pima (Ionosphere in 01b) at their natural sizes
   - Metric: ROC AUC (higher = better)
-  - 429 rate-limit errors → automatic retry with server-specified wait
+  - 429 rate-limit errors → automatic retry (first wait a fixed 61 min, then server-specified);
+    elapsed_s times only the successful attempt (since the 27 Dec 2026 correction)
 
 Usage:
     pip install "tabpfn-client>=0.11.2" xgboost scikit-learn pandas
     TABPFN_TOKEN=<token> python 01_thinking_experiments.py
 
 Output:
-    results/ablation_volcano.csv    — size ablation on volcano data
+    results/ablation_volcano_vei_gte3.csv — size ablation on volcano data
     results/spotcheck_results.csv   — breast cancer + pima at full n
 """
 
